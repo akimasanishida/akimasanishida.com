@@ -1,12 +1,8 @@
-"use client";
-
-import { motion } from "motion/react";
-import { propsFadeInUp } from "@/lib/motionProps";
 import { H2 } from "@/components/Hx";
 
 export function BiographySection() {
   return (
-    <motion.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>略歴</H2>
       <div className="space-y-2">
         <div className="flex flex-col sm:flex-row">
@@ -30,26 +26,26 @@ export function BiographySection() {
           <div>芝高等学校卒業</div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function GradSection() {
   return (
-    <motion.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>大学院</H2>
       <p>
         大学院では天文学を専攻しました。
         12,000といわれる視力を持つ望遠鏡「ALMA」を用いて、惑星がどのようにして作られるのかを調べる研究を行いました。
       </p>
       <p>論文準備中...</p>
-    </motion.div>
+    </div>
   );
 }
 
 export function UndergradSection() {
   return (
-    <motion.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>大学</H2>
       <p>
         大学学部では物理学を学びました。
@@ -57,13 +53,13 @@ export function UndergradSection() {
         前期は、小型のプラズマ生成装置を開発しました。
         後期は、機械学習の先祖である「ホップフィールド・ネットワーク」というニューラルネットワークについて輪講や実装を行いました。
       </p>
-    </motion.div>
+    </div>
   );
 }
 
 export function HighschoolSection() {
   return (
-    <motion.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>高校</H2>
       <p>
         高校では、理化部（いわゆる科学部）に所属し、リニアモーターカーの製作を行いました。
@@ -72,6 +68,6 @@ export function HighschoolSection() {
         電磁石の効率化に注力して取り組みました。
       </p>
       {/* TODO: 走行動画 */}
-    </motion.div>
+    </div>
   );
 }

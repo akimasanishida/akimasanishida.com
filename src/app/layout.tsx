@@ -3,6 +3,7 @@ import { Kaisei_Opti } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 
 const kaiseiOpti = Kaisei_Opti({
   subsets: ["latin"],
@@ -50,8 +51,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* JS が動くときだけフェードイン前の非表示状態にする（src/app/globals.css） */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body className={`${kaiseiOpti.className} antialiased`}>
+        <RevealObserver />
         <Nav />
         {children}
         <Footer />
