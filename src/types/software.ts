@@ -1,12 +1,10 @@
+import type { ImageMetadata } from "astro";
 import type { LinkProps } from "@/types/link";
 
 export interface SoftProps {
   title: string;
   image: {
-    src: string;
-    /** 画像の実寸（px） */
-    width: number;
-    height: number;
+    src: ImageMetadata;
     alt: string;
   };
   /** 段落ごとの本文 */

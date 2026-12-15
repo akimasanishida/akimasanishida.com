@@ -6,6 +6,7 @@ import Header from "@/components/Header.astro";
 import Section from "@/components/Section.astro";
 import { works } from "@/data/works";
 import type { Work } from "@/types/work";
+import { Picture } from "astro:assets";
 
 export const getStaticPaths = (() =>
   works.map((work) => ({
@@ -27,13 +28,12 @@ const { work } = Astro.props;
     <Section>
       <div class="lg:flex">
         <div class="reveal-zoom lg:w-1/2 lg:pr-4 mb-8 lg:mb-0">
-          <img
+          <Picture
             src={work.src}
             alt={work.title}
-            width={work.width}
-            height={work.height}
-            loading="lazy"
-            decoding="async"
+            formats={["avif", "webp"]}
+            widths={[480, 768, 960, 1280, 1536]}
+            sizes="(min-width: 1024px) 464px, 100vw"
             class="w-full h-auto rounded"
           />
         </div>

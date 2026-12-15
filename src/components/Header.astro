@@ -1,4 +1,7 @@
 ---
+import { Picture } from "astro:assets";
+import heroImage from "@/assets/full.webp";
+
 interface Props {
   title: string;
   subtitle: string;
@@ -8,13 +11,14 @@ const { title, subtitle } = Astro.props;
 ---
 
 <section class="relative h-[30vh] mb-8">
-  <img
-    src="/full.webp"
+  <Picture
+    src={heroImage}
     alt="Hero Background"
-    width="1536"
-    height="1024"
-    fetchpriority="high"
-    decoding="async"
+    formats={["avif"]}
+    fallbackFormat="webp"
+    widths={[640, 960, 1280, 1536]}
+    sizes="(min-width: 1024px) 928px, 100vw"
+    priority
     class="absolute inset-0 h-full w-full object-cover object-center"
   />
   <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 z-10"></div>
