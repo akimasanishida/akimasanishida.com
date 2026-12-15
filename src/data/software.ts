@@ -1,12 +1,12 @@
 import type { SoftProps } from "@/types/software";
+import almaqso from "@/assets/software/almaqso.png";
+import homepage from "@/assets/software/akimasanishida.com.jpg";
 
 export const software: SoftProps[] = [
   {
     title: "ALMAQSO",
     image: {
-      src: "almaqso.png",
-      width: 4961,
-      height: 3508,
+      src: almaqso,
       alt: "ALMAQSOのカバー画像",
     },
     description: [
@@ -23,9 +23,7 @@ export const software: SoftProps[] = [
   {
     title: "ホームページ",
     image: {
-      src: "akimasanishida.com.jpg",
-      width: 1536,
-      height: 1024,
+      src: homepage,
       alt: "ホームページのカバー画像",
     },
     description: ["このウェブサイトです。Astro を用いて開発しています。"],

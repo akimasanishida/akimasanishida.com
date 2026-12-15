@@ -55,4 +55,5 @@ pnpm deploy  # wrangler deploy
 | `src/data/` | ソフトウェアと 3D 作品の一覧 |
 | `src/styles/` | グローバル CSS と Tailwind の設定 |
 | `src/scripts/` | スクロールでのフェードインを行うスクリプト |
-| `public/` | 画像、`robots.txt` などそのまま配信するファイル |
+| `src/assets/` | ビルド時に AVIF / WebP へ変換・リサイズする画像 |
+| `public/` | OGP 画像、favicon、SVG アイコン、`robots.txt` などそのまま配信するファイル |

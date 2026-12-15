@@ -4,6 +4,7 @@ import Main from "@/components/Main.astro";
 import Header from "@/components/Header.astro";
 import Section from "@/components/Section.astro";
 import { works } from "@/data/works";
+import { Picture } from "astro:assets";
 ---
 
 <BaseLayout title="3D" description="3Dソフトウェア Blender で作成したイラストを紹介します。">
@@ -22,13 +23,12 @@ import { works } from "@/data/works";
                 <div>
                   <div class="relative w-full aspect-square rounded overflow-hidden shadow group">
                     <div class="absolute inset-0 transition-transform duration-500 lg:group-hover:scale-[1.02]">
-                      <img
+                      <Picture
                         src={work.src}
                         alt={work.title}
-                        width={work.width}
-                        height={work.height}
-                        loading="lazy"
-                        decoding="async"
+                        formats={["avif", "webp"]}
+                        widths={[400, 600, 800, 1200]}
+                        sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw"
                         class="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>

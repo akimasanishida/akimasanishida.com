@@ -4,8 +4,7 @@ import Main from "@/components/Main.astro";
 import Header from "@/components/Header.astro";
 import Section from "@/components/Section.astro";
 import { software } from "@/data/software";
-
-const figureBaseDir = "/software/";
+import { Picture } from "astro:assets";
 ---
 
 <BaseLayout title="ソフトウェア開発" description="仕事以外で開発したソフトウェアを紹介します。">
@@ -22,13 +21,12 @@ const figureBaseDir = "/software/";
           software.map(({ title, image, description, links }) => (
             <div class="relative w-full h-[60vh] md:h-[50vh]">
               <div class="reveal">
-                <img
-                  src={`${figureBaseDir}${image.src}`}
+                <Picture
+                  src={image.src}
                   alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
+                  formats={["avif", "webp"]}
+                  widths={[640, 960, 1280, 1920]}
+                  sizes="(min-width: 1024px) 928px, 100vw"
                   class="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <div class="absolute inset-0 bg-black/85" />

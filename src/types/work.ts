@@ -1,9 +1,8 @@
+import type { ImageMetadata } from "astro";
+
 export interface Work {
   slug: string;
-  src: string;
-  /** 画像の実寸（px） */
-  width: number;
-  height: number;
+  src: ImageMetadata;
   title: string;
   date: string;
   description: string;
