@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Main from "@/components/Main.astro";
+import Header from "@/components/Header.astro";
+import Section from "@/components/Section.astro";
+import { works } from "@/data/works";
+---
+
+<BaseLayout title="3D" description="3Dソフトウェア Blender で作成したイラストを紹介します。">
+  <Main>
+    <Header title="3D" subtitle="Blender で作成したものたち" />
+
+    <Section>
+      <div class="reveal mb-4 lg:hidden">
+        <p>※ 画像をタップすると詳細をご覧になれます。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 md:gap-4">
+        {
+          works.map((work) => (
+            <div class="reveal-up">
+              <a href={`/3d/${work.slug}`}>
+                <div>
+                  <div class="relative w-full aspect-square rounded overflow-hidden shadow group">
+                    <div class="absolute inset-0 transition-transform duration-500 lg:group-hover:scale-[1.02]">
+                      <img
+                        src={work.src}
+                        alt={work.title}
+                        width={work.width}
+                        height={work.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+
+                    <div class="absolute inset-0 hidden lg:block bg-[var(--background-darker)] opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
+
+                    <div class="absolute inset-0 hidden lg:flex text-xl items-center justify-center text-shadow-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      {work.title}
+                    </div>
+                  </div>
+                  <div class="mt-2 text-center lg:hidden">{work.title}</div>
+                </div>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+  </Main>
+</BaseLayout>

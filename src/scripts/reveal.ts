@@ -1,5 +1,4 @@
-// スクロールで表示されるフェードイン。React に依存しない素の DOM スクリプト。
-// Astro 移行時は `<script>import { initReveal } from "...";initReveal();</script>` でそのまま使える。
+// スクロールで表示されるフェードイン。src/layouts/BaseLayout.astro の <script> から呼ぶ。
 
 const SELECTOR = ".reveal, .reveal-up, .reveal-left, .reveal-zoom";
 const VISIBLE = "is-visible";
@@ -40,7 +39,7 @@ export function initReveal(): () => void {
 
   observeIn(document);
 
-  // クライアント側の遷移やハイドレーション後に追加された要素も監視する
+  // あとから DOM に追加された要素も監視する
   const mo = new MutationObserver((mutations) => {
     for (const m of mutations) {
       m.addedNodes.forEach((node) => {

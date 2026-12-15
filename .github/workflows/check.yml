@@ -1,4 +1,4 @@
-name: Code lint
+name: Check
 
 on:
   push:
@@ -7,17 +7,30 @@ on:
     branches: ["main"]
 
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v6
 
-      - name: Install pnpm and the packages
+      - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          run_install: true
 
-      - name: Check code
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install the packages
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
         run: pnpm lint
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build

@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<section class="relative h-[30vh] mb-8">
+  <img
+    src="/full.webp"
+    alt="Hero Background"
+    width="1536"
+    height="1024"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 z-10"></div>
+  <div class="relative z-20 flex flex-col items-center justify-center h-full text-center w-full">
+    <div class="header-fade-in">
+      <h1 class="text-3xl sm:text-3xl lg:text-4xl font-bold mb-6 drop-shadow-xl/50">
+        {title}
+      </h1>
+      {subtitle && <p class="mb-6 drop-shadow-xl/50">{subtitle}</p>}
+    </div>
+  </div>
+</section>
