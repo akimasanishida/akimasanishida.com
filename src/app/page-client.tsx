@@ -1,15 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import { H2 } from "@/components/Hx";
 import PageCard from "@/components/PageCard";
 import SocialIcons from "@/components/SocialIcons";
-import { propsFadeInUp } from "@/lib/motionProps";
-import * as m from "motion/react-m";
 
 export function ProfileSection() {
   return (
-    <m.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>自己紹介</H2>
 
       <div className="flex flex-col md:flex-row gap-4">
@@ -47,13 +43,13 @@ export function ProfileSection() {
           </div>
         </div>
       </div>
-    </m.div>
+    </div>
   );
 }
 
 export function PagesSection() {
   return (
-    <m.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>ページ</H2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-4">
         <PageCard
@@ -72,13 +68,13 @@ export function PagesSection() {
           href="/3d"
         />
       </div>
-    </m.div>
+    </div>
   );
 }
 
 export function AboutSection() {
   return (
-    <m.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>このサイトについて</H2>
       <ul className="pretty-list">
         <li>
@@ -105,16 +101,16 @@ export function AboutSection() {
           </a>
         </li>
       </ul>
-    </m.div>
+    </div>
   );
 }
 
 export function ContactSection() {
   return (
-    <m.div {...propsFadeInUp}>
+    <div className="reveal-up">
       <H2>連絡先・リンク</H2>
 
       <SocialIcons />
-    </m.div>
+    </div>
   );
 }

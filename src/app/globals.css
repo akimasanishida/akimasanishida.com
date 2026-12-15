@@ -96,3 +96,55 @@ p {
   margin-top: 0rem;
   margin-bottom: 0rem;
 }
+
+/* スクロールで表示されるフェードイン（src/scripts/reveal.ts が is-visible を付ける）。
+   <html> に js クラスがあるときだけ非表示から始めるので、JS がなくても中身は見える。 */
+.js :is(.reveal, .reveal-up, .reveal-left, .reveal-zoom) {
+  opacity: 0;
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+}
+
+.js .reveal-up {
+  transform: translateY(20px);
+}
+
+.js .reveal-left {
+  transform: translateX(20px);
+}
+
+.js .reveal-zoom {
+  transform: scale(0.98);
+}
+
+/* translate(0) ではなく none にして、絶対配置の子要素の包含ブロックを変えない */
+.js :is(.reveal, .reveal-up, .reveal-left, .reveal-zoom).is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.header-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js :is(.reveal, .reveal-up, .reveal-left, .reveal-zoom) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .header-fade-in {
+    animation: none;
+  }
+}
