@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Main from "@/components/Main.astro";
+import Header from "@/components/Header.astro";
+import Section from "@/components/Section.astro";
+---
+
+<BaseLayout title="404" description="ページが見つかりませんでした。">
+  <Main>
+    <Header title="404" subtitle="ページが見つかりませんでした" />
+
+    <Section>
+      <p>お探しのページは移動したか、削除された可能性があります。</p>
+      <p>
+        <a href="/" class="underline">トップページへ戻る</a>
+      </p>
+    </Section>
+  </Main>
+</BaseLayout>

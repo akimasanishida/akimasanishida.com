@@ -1,8 +1,19 @@
-import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
-import nextTypescript from "eslint-config-next/typescript";
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+import astro from "eslint-plugin-astro";
+import globals from "globals";
 
-const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
-  ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]
-}];
-
-export default eslintConfig;
+export default defineConfig(
+  {
+    ignores: ["node_modules/**", "dist/**", ".astro/**", ".wrangler/**"],
+  },
+  js.configs.recommended,
+  tseslint.configs.recommended,
+  astro.configs["flat/recommended"],
+  {
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+  },
+);

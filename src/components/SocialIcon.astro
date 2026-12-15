@@ -1,0 +1,28 @@
+---
+interface Props {
+  href: string;
+  bgcolor: "foreground" | "white" | "black";
+  text: string;
+}
+
+const bgClassMap = {
+  foreground: "bg-foreground",
+  white: "bg-white",
+  black: "bg-black",
+} as const;
+
+const { href, bgcolor, text } = Astro.props;
+---
+
+<div class="flex flex-col items-center justify-center">
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    <div
+      class={`flex items-center justify-center w-14 h-14 ${bgClassMap[bgcolor]} rounded-full transition duration-200 hover:brightness-70`}
+    >
+      <slot />
+    </div>
+  </a>
+  <div class="flex items-center justify-center text-sm mt-2">
+    {text}
+  </div>
+</div>

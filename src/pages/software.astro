@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Main from "@/components/Main.astro";
+import Header from "@/components/Header.astro";
+import Section from "@/components/Section.astro";
+import { software } from "@/data/software";
+
+const figureBaseDir = "/software/";
+---
+
+<BaseLayout title="ソフトウェア開発" description="仕事以外で開発したソフトウェアを紹介します。">
+  <Main>
+    <Header title="ソフトウェア開発" subtitle="開発したソフトウェア" />
+
+    <div class="my-4">
+      <p>仕事以外で開発したソフトウェアを紹介します。</p>
+    </div>
+
+    <Section>
+      <div class="flex flex-col gap-6">
+        {
+          software.map(({ title, image, description, links }) => (
+            <div class="relative w-full h-[60vh] md:h-[50vh]">
+              <div class="reveal">
+                <img
+                  src={`${figureBaseDir}${image.src}`}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div class="absolute inset-0 bg-black/85" />
+              </div>
+              <div class="reveal-left absolute inset-0 flex items-center">
+                <div class="m-4 md:m-16 text-shadow-lg">
+                  <h2 class="text-3xl font-bold">{title}</h2>
+                  <div class="mt-4">
+                    {description.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                  <div class="mt-6 flex flex-wrap items-center gap-3">
+                    {links.map((link) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group relative inline-block overflow-hidden border text-center bg-(--background-darker) px-6 py-2"
+                      >
+                        <div class="absolute inset-0 z-0 origin-left scale-x-0 bg-foreground transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                        <div class="relative z-10 text-lg transition-colors duration-300 group-hover:text-background">
+                          {link.title}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+  </Main>
+</BaseLayout>

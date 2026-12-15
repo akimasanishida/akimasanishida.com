@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.akimasanishida.com
+
+# Sitemaps
+Sitemap: https://www.akimasanishida.com/sitemap-index.xml

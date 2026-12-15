@@ -1,0 +1,45 @@
+---
+import SocialIcon from "@/components/SocialIcon.astro";
+
+// Phosphor Icons（MIT License）の Pen と EnvelopeSimple（regular）
+const iconClass = "w-8 h-8 text-(--background-darker)";
+---
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8">
+  <SocialIcon href="https://x.com/akimasa_nishida/" bgcolor="black" text="@akimasa_nishida">
+    <img src="/x_icon.svg" alt="Xへのリンク" width="28" height="28" class="invert" />
+  </SocialIcon>
+  <SocialIcon href="https://github.com/akimasanishida" bgcolor="white" text="akimasanishida">
+    <img src="/github_icon.svg" alt="GitHubへのリンク" width="40" height="40" />
+  </SocialIcon>
+  <SocialIcon href="https://blog.akimasanishida.com" bgcolor="foreground" text="ブログ">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      fill="currentColor"
+      viewBox="0 0 256 256"
+      class={iconClass}
+      aria-hidden="true"
+    >
+      <path
+        d="M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31l83.67-83.66,3.48,13.9-36.8,36.79a8,8,0,0,0,11.31,11.32l40-40a8,8,0,0,0,2.11-7.6l-6.9-27.61L227.32,96A16,16,0,0,0,227.32,73.37ZM48,179.31,76.69,208H48Zm48,25.38L51.31,160,136,75.31,180.69,120Zm96-96L147.32,64l24-24L216,84.69Z"
+      ></path>
+    </svg>
+  </SocialIcon>
+  <SocialIcon href="mailto:akimasa@akimasanishida.com" bgcolor="foreground" text="メール">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      fill="currentColor"
+      viewBox="0 0 256 256"
+      class={iconClass}
+      aria-hidden="true"
+    >
+      <path
+        d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"
+      ></path>
+    </svg>
+  </SocialIcon>
+</div>

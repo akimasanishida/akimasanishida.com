@@ -1,12 +1,15 @@
-import { ReactNode } from 'react'
-import { LinkProps } from '@/types/link'
+import type { LinkProps } from "@/types/link";
 
 export interface SoftProps {
   title: string;
   image: {
     src: string;
+    /** 画像の実寸（px） */
+    width: number;
+    height: number;
     alt: string;
   };
-  description: ReactNode;
+  /** 段落ごとの本文 */
+  description: string[];
   links: LinkProps[];
 }
